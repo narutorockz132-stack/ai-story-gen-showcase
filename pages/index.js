@@ -1,124 +1,56 @@
-// pages/index.js
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/router";
-import { supabase } from "../utils/supabaseClient";
-import { useAuth } from "./_app";
-import { getAvatarLetters, getOrCreateProfile } from "../utils/profileClient";
-import { useLoadingOverlay } from "./_app";
-import { getLoadingPreset } from "../lib/loading/presets";
+﻿const focusAreas = [
+  'Cursor-aware sentence finishing',
+  'Choice-card generation and dedupe',
+  'Director-style expansion prompts',
+  'Dialogue boundary and quote repair',
+  'Smoke-test driven AI debugging',
+];
 
-export default function LandingPage() {
-  const [idea, setIdea] = useState("");
-  const MIN_IDEA_LENGTH = 150; // minimum characters before enabling Generate Title
-  const router = useRouter();
-  const { user } = useAuth();
-  const { showLoadingOverlay } = useLoadingOverlay();
-  const [profile, setProfile] = useState(null);
-  const trimmedLen = idea.trim().length;
-  const isReadyIdea = trimmedLen >= MIN_IDEA_LENGTH;
+const codeAreas = [
+  { label: 'Generation engine', path: 'lib/generate/' },
+  { label: 'Choice API', path: 'pages/api/generate.js' },
+  { label: 'Director API', path: 'pages/api/director.js' },
+  { label: 'Editor integration hooks', path: 'lib/editor/' },
+];
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadProfile() {
-      if (!user) return;
-      const res = await getOrCreateProfile(supabase, user);
-      if (cancelled) return;
-
-      if (res.error) {
-        try {
-          console.warn('Failed to load/create profile:', res.error);
-        } catch (e) {}
-        setProfile(null);
-        return;
-      }
-
-      setProfile(res.profile || null);
-    }
-
-    loadProfile();
-    return () => {
-      cancelled = true;
-    };
-  }, [user?.id]);
-
-  const avatarText = useMemo(() => {
-    return getAvatarLetters({ username: profile?.username, email: user?.email });
-  }, [profile?.username, user?.email]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const trimmed = idea.trim();
-    if (!trimmed) return;
-    if (trimmed.length < MIN_IDEA_LENGTH) {
-      alert(`Please write at least ${MIN_IDEA_LENGTH} characters to generate a better title.`);
-      return;
-    }
-    showLoadingOverlay({ ...getLoadingPreset('routeToTitle'), routeTransition: true, minVisibleMs: 400 });
-    router.push({ pathname: "/title", query: { idea: trimmed } });
-  };
-
+export default function ShowcaseHome() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-violet-900 to-indigo-900 text-white relative overflow-hidden">
-      {/* Calm fog overlay */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 opacity-70 bg-gradient-to-b from-white/5 via-transparent to-transparent" />
-      </div>
+    <main className="min-h-screen bg-neutral-950 text-neutral-100">
+      <section className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-6 py-16">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.24em] text-rose-300">
+          AI co-writing prototype
+        </p>
+        <h1 className="max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
+          Cursor-aware story generation, choice cards, and model-output repair.
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-300">
+          This showcase focuses on the AI workflow behind a personal story editor: prompt routing,
+          sentence finishing, continuation repair, dialogue cleanup, retries, and the client hooks
+          that turn model output into usable writing choices.
+        </p>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-2xl mx-auto px-6 py-12">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-12">
-          <button
-            type="button"
-            onClick={() => router.push('/')}
-            className="inline-flex items-center hover:opacity-90 transition"
-            aria-label="Home"
-          >
-            <img src="/logo/storygenlogo.png" alt="DreamPress" className="h-20 sm:h-24 w-auto" />
-          </button>
-
-          {user && (
-            <button
-              type="button"
-              onClick={() => router.push('/library')}
-              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/20 flex items-center justify-center text-white font-bold text-sm tracking-wide transition"
-              aria-label="Account and library"
-              title={profile?.username ? `@${profile.username}` : 'Account'}
-            >
-              {avatarText}
-            </button>
-          )}
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {focusAreas.map((item) => (
+            <div key={item} className="rounded-lg border border-neutral-800 bg-neutral-900/60 p-4">
+              <p className="text-sm text-neutral-200">{item}</p>
+            </div>
+          ))}
         </div>
 
-        {/* Idea box */}
-        <form onSubmit={handleSubmit} className="relative rounded-3xl overflow-hidden ring-1 ring-white/10 shadow-2xl">
-          <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-indigo-950 to-slate-950" />
-          <div className="absolute inset-0 opacity-60 bg-gradient-to-tr from-white/0 via-white/0 to-white/10" />
-
-          <div className="relative p-6 sm:p-8">
-            <textarea
-              placeholder="Write your story idea…"
-              className="w-full bg-transparent text-white placeholder:text-white/40 resize-none outline-none leading-relaxed text-sm sm:text-base"
-              rows={8}
-              value={idea}
-              onChange={(e) => setIdea(e.target.value)}
-            />
-
-            <div className="mt-5 flex items-center justify-end">
-              <button
-                type="submit"
-                disabled={!isReadyIdea}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e43662] text-white font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-110 shadow-lg"
-                style={{ boxShadow: '0 0 14px rgba(228,54,98,0.45)' }}
-              >
-                <span>Generate a plot</span>
-                <span aria-hidden>→</span>
-              </button>
-            </div>
+        <div className="mt-10 rounded-lg border border-neutral-800 bg-neutral-900 p-5">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-neutral-400">
+            Start here
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {codeAreas.map((item) => (
+              <div key={item.path} className="rounded border border-neutral-800 bg-neutral-950 px-4 py-3">
+                <p className="font-medium text-neutral-100">{item.label}</p>
+                <code className="mt-1 block text-sm text-rose-300">{item.path}</code>
+              </div>
+            ))}
           </div>
-        </form>
-      </div>
-    </div>
+        </div>
+      </section>
+    </main>
   );
 }

@@ -1,22 +1,17 @@
-﻿{
-    "name":  "ai-story-app",
+{
+    "name":  "ai-story-gen-showcase",
     "version":  "1.0.0",
+    "description":  "Focused AI co-writing workflow showcase with cursor-aware generation and choice-card repair logic.",
     "scripts":  {
                     "dev":  "next dev",
                     "build":  "next build",
-                    "start":  "next start",
-                    "smoke:chars":  "node scripts/smoke_generateCharacters.mjs"
+                    "start":  "next start"
                 },
     "dependencies":  {
-                         "@supabase/supabase-js":  "^2.87.2",
-                         "@tiptap/extension-placeholder":  "^3.14.0",
-                         "@tiptap/react":  "^3.14.0",
-                         "@tiptap/starter-kit":  "^3.14.0",
                          "autoprefixer":  "^10.4.13",
                          "framer-motion":  "^12.23.26",
                          "lucide-react":  "^0.562.0",
                          "next":  "^13.5.2",
-                         "openai":  "^4.26.0",
                          "postcss":  "^8.4.21",
                          "react":  "^18.2.0",
                          "react-dom":  "^18.2.0",
