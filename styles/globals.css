@@ -1,0 +1,351 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* APPLY_PATCH_TEST_MARKER */
+
+html,
+body {
+	background-color: #000;
+}
+
+/* Local font registrations — replace filenames in src if your files differ.
+	 Drop your .woff/.woff2 files into /public/fonts/ (see public/fonts/README.md). */
+@font-face {
+	font-family: 'Inter';
+	src: url('/fonts/Inter-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Inter';
+	src: url('/fonts/Inter-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Futura PT';
+	src: url('/fonts/FuturaPT-Book.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Futura PT';
+	src: url('/fonts/FuturaPT-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Registered Pangram fonts (from files you added to public/fonts/) */
+@font-face {
+	font-family: 'Pangram';
+	src: url('/fonts/Pangram-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Pangram';
+	src: url('/fonts/Pangram-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Pangram';
+	src: url('/fonts/Pangram-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Pangram';
+	src: url('/fonts/Pangram-ExtraBold.woff2') format('woff2');
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Pangram';
+	src: url('/fonts/Pangram-Light.woff2') format('woff2');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Pangram';
+	src: url('/fonts/Pangram-ExtraLight.woff2') format('woff2');
+	font-weight: 200;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Pangram';
+	src: url('/fonts/Pangram-Black.woff2') format('woff2');
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Registered Stratos fonts (from files you added to public/fonts/) */
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-thin-TRIAL-BF63c604b4c35d5.woff') format('woff');
+	font-weight: 100;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-thinitalic-TRIAL-BF63c604b5657b4.woff') format('woff');
+	font-weight: 100;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-extralight-TRIAL-BF63c604b3e5e74.woff') format('woff');
+	font-weight: 200;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-extralightitalic-TRIAL-BF63c604b45ff07.woff') format('woff');
+	font-weight: 200;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-light-TRIAL-BF63c604b478f74.woff') format('woff');
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-lightitalic-TRIAL-BF63c604b4a2cce.woff') format('woff');
+	font-weight: 300;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-semilight-TRIAL-BF63c604b513d4d.woff') format('woff');
+	font-weight: 350;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-semilightitalic-TRIAL-BF63c604b536240.woff') format('woff');
+	font-weight: 350;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-regular-TRIAL-BF63c604b538bf9.woff') format('woff');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-italic-TRIAL-BF63c604b4c61d0.woff') format('woff');
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-medium-TRIAL-BF63c604b499503.woff') format('woff');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-mediumitalic-TRIAL-BF63c604b7d2919.woff') format('woff');
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-semibold-TRIAL-BF63c604b516433.woff') format('woff');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-semibolditalic-TRIAL-BF63c604b46c426.woff') format('woff');
+	font-weight: 600;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-bold-TRIAL-BF63c604b2c9715.woff') format('woff');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-bolditalic-TRIAL-BF63c604b2b7337.woff') format('woff');
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-extrabold-TRIAL-BF63c604b7b2dae.woff') format('woff');
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-extrabolditalic-TRIAL-BF63c604b7cba7b.woff') format('woff');
+	font-weight: 800;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-black-TRIAL-BF63c604b45604c.woff') format('woff');
+	font-weight: 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Stratos';
+	src: url('/fonts/stratosweb-blackitalic-TRIAL-BF63c604b35a05e.woff') format('woff');
+	font-weight: 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* Library-only font scope */
+.library-stratos,
+.library-stratos * {
+	font-family: 'Stratos', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* TipTap editor typography — DO NOT REMOVE */
+.ProseMirror {
+	/* Use Pangram Medium for editor body text */
+	font-family: 'Pangram', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+	font-weight: 500 !important;
+	/* Editor typography per request */
+	font-size: 16.5px !important;
+	line-height: 1.5;
+	color: inherit;
+
+	outline: none;
+	white-space: pre-wrap;
+}
+
+/* Stronger, higher-specificity rules to override inline styles or styled-jsx from the editor bundle */
+.editor-ui .ProseMirror,
+.editor-ui .ProseMirror p,
+.editor-ui .ProseMirror li {
+	font-family: 'Pangram', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+	font-weight: 500 !important;
+	font-size: 16.5px !important;
+	line-height: 1.5 !important;
+	letter-spacing: .015em !important;
+}
+
+/* Use the same font as editor prose (without forcing prose sizing). */
+.editor-prose-font {
+	font-family: 'Pangram', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+	font-weight: 500 !important;
+}
+
+html, body {
+  height: 100%;
+  background-color: #24242C;
+}
+
+#__next {
+  min-height: 100%;
+}
+
+
+.ProseMirror p {
+	margin: 0 0 0.75em;
+}
+
+/* Override background colors for editor UI containers */
+.editor-ui,
+.editor-column-group,
+.ScrollableTextArea,
+.bg-zinc-900,
+.bg-zinc-800 {
+	background-color: #24242C !important;
+}
+
+/* Custom scrollbar for editor - thin and subtle */
+.ScrollableTextArea::-webkit-scrollbar {
+	width: 4px;
+}
+
+.ScrollableTextArea::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.ScrollableTextArea::-webkit-scrollbar-thumb {
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 2px;
+}
+
+.ScrollableTextArea::-webkit-scrollbar-thumb:hover {
+	background: rgba(0, 0, 0, 0.9);
+}
+
+/* Hide scrollbars but keep scrolling (useful for mobile swipe carousels). */
+.no-scrollbar {
+	-ms-overflow-style: none; /* IE and old Edge */
+	scrollbar-width: none; /* Firefox */
+}
+
+.no-scrollbar::-webkit-scrollbar {
+	display: none; /* Chrome/Safari */
+}
+
+/* Mobile: hide the native page scrollbar (keep scrolling enabled). */
+@media (max-width: 640px) {
+	html.editor-page,
+	body.editor-page {
+		background: #000000 !important;
+		background-color: #000000 !important;
+		overflow: hidden;
+		-ms-overflow-style: none; /* IE and old Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+
+	html.editor-page::-webkit-scrollbar,
+	body.editor-page::-webkit-scrollbar {
+		display: none; /* Chrome/Safari */
+	}
+}

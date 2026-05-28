@@ -1,0 +1,13 @@
+node_modules/ 
+.next/ 
+.env.local 
+
+# Smoke test outputs
+scripts/smoke_out*.txt
+scripts/smoke_choices*.txt
+scripts/smoke_matrix_out*.txt
+
+# Private smoke test inputs/outputs (may contain sensitive prompts)
+scripts/smoke_cases*.json
+scripts/smoke_finisher_cases*.json
+scripts/smoke_out*.json
